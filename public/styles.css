@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: #252c23;
+  background: #f7f6ef;
+  font-synthesis: none;
+  --muted: #586252;
+  --line: #dddccf;
+  --white: #fffefa;
+  --green: #243e2a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .42; cursor: default; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #67845d; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.wrap { width: min(1040px, calc(100% - 64px)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: .94rem; font-weight: 700; }
+.brand-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #e5edc3; font-size: 18px; }
+.source { color: var(--muted); font-size: .8rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.source span { margin-left: 3px; }
+
+main { padding-block: 34px 52px; }
+.hero {
+  background: var(--green);
+  border-radius: 22px;
+  color: #f8f6df;
+  min-height: 222px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 60px 34px 42px;
+  overflow: hidden;
+  gap: 24px;
+}
+.hero h1 { margin: 0; font: 700 clamp(2.25rem, 5.5vw, 4.1rem)/1.22 "Gowun Batang", "Batang", serif; letter-spacing: -.075em; }
+.hero p { margin: 16px 0 0; font-size: .92rem; color: #dae4ce; line-height: 1.65; word-break: keep-all; }
+
+.table-setting { width: 208px; height: 150px; display: grid; place-items: center; position: relative; flex: 0 0 auto; transform: rotate(-13deg); }
+.plate {
+  width: 142px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #dbe7b9;
+  border: 1px solid #e6edc8;
+  box-shadow: 4px 9px 0 #152b1b;
+  display: grid;
+  place-items: center;
+}
+.plate::before { content: ""; width: 74%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #819976; box-shadow: inset 0 0 0 6px #cfddab; }
+.fork, .spoon { position: absolute; width: 4px; height: 69px; border-radius: 4px; background: #cad6ab; top: 58px; }
+.fork { left: 9px; }
+.spoon { right: 9px; }
+.fork::before, .spoon::before { content: ""; position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translateX(-50%); }
+.fork::before { width: 18px; height: 30px; border: 2px solid #cad6ab; border-top: 0; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, transparent 42%, #cad6ab 42% 58%, transparent 58%); }
+.spoon::before { width: 17px; height: 27px; border-radius: 48%; background: #cad6ab; }
+
+.datebar { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 16px; padding: 14px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 15px; }
+.date-field, .date-controls, .date-actions { display: flex; align-items: center; gap: 8px; }
+.date-field label { font-size: .83rem; font-weight: 700; white-space: nowrap; margin-right: 7px; }
+.datebar button, .datebar input { min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); color: var(--green); }
+.datebar input { min-width: 0; padding-inline: 9px; font-size: .92rem; }
+.datebar .arrow { width: 44px; flex: 0 0 44px; font-size: 1.55rem; line-height: 1; }
+.datebar .today { padding-inline: 14px; }
+.datebar .submit { padding-inline: 16px; background: var(--green); color: white; border-color: var(--green); font-weight: 700; }
+.submit span { margin-left: 10px; }
+.datebar button:hover:not(:disabled) { background: #edeee3; }
+.datebar .submit:hover { background: #34563c; }
+
+.results { margin-top: 32px; }
+.results-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; margin-bottom: 14px; }
+.results-heading h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.045em; }
+.results-heading time { color: var(--muted); font-size: .9rem; }
+.status { margin: 0; padding: 26px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); color: var(--muted); }
+.status:empty { display: none; }
+.meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 15px; }
+.meal-grid > :only-child { grid-column: 1 / -1; }
+.meal-card { border: 1px solid var(--line); border-radius: 16px; background: var(--white); overflow: hidden; }
+.meal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 19px; background: #e9eddb; color: #30452c; }
+.meal-card[data-meal="3"] .meal-header { background: #f0e8d8; color: #57472d; }
+.meal-name { margin: 0; font-size: 1.12rem; }
+.calories { font-size: .84rem; font-weight: 600; }
+.menu { margin: 0; list-style: none; padding: 7px 19px 13px; }
+.menu li { padding-block: 8px; font-size: .91rem; line-height: 1.55; overflow-wrap: anywhere; }
+.menu li + li { border-top: 1px solid #efeee6; }
+.missing-menu { margin: 0; padding: 0 19px 15px; color: var(--muted); }
+
+details summary { cursor: pointer; font-size: .83rem; font-weight: 600; color: var(--muted); padding: 12px 3px; }
+.meal-details { border-top: 1px solid var(--line); padding-inline: 16px; }
+.details-content { padding: 0 3px 14px; font-size: .84rem; line-height: 1.6; }
+.details-content h4 { margin: 8px 0 4px; }
+.info-list { padding-left: 1.2em; margin: 0 0 9px; overflow-wrap: anywhere; }
+.allergy-guide { margin-top: 14px; color: var(--muted); font-size: .82rem; }
+.allergy-guide p { margin: 3px 0 9px; }
+.allergy-guide ol { margin: 0; padding-left: 24px; columns: 3; line-height: 1.9; }
+
+@media (max-width: 675px) {
+  .wrap { width: calc(100% - 36px); }
+  main { padding-top: 22px; }
+  .hero { padding: 25px 22px; min-height: 180px; gap: 10px; }
+  .hero h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+  .hero p { font-size: .82rem; margin-top: 9px; }
+  .table-setting { width: 149px; margin-right: -22px; transform: rotate(-13deg) scale(.67); }
+  .fork { left: -9px; }
+  .spoon { right: -9px; }
+  .datebar { flex-wrap: wrap; }
+}
+
+@media (max-width: 490px) {
+  .table-setting { width: 95px; height: 106px; margin-right: 0; transform: rotate(-13deg) scale(.55); }
+  .fork { left: -16px; }
+  .spoon { right: -61px; }
+  .plate { transform: translateX(-2px); }
+  .date-field, .date-actions { width: 100%; }
+  .date-field { flex-wrap: wrap; }
+  .date-controls { flex: 1; }
+  .date-controls input { flex: 1; }
+  .datebar .submit { flex: 1; }
+  .meal-grid { grid-template-columns: 1fr; }
+  .allergy-guide ol { columns: 2; }
+}
+
+@media (max-width: 365px) {
+  .table-setting { display: none; }
+}
+
