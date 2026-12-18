@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko" data-meal-source="neis">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>급식표 | 부산중앙고등학교</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span> 부산중앙고등학교</div>
+      <a class="source" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener noreferrer">나이스 데이터 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">우리 학교 급식표</h1>
+        <p>날짜를 골라 부산중앙고등학교 식단을 확인하세요.</p>
+      </div>
+      <div class="table-setting" aria-hidden="true">
+        <div class="fork"></div><div class="plate"></div><div class="spoon"></div>
+      </div>
+    </section>
+
+    <form class="datebar" id="date-form">
+      <div class="date-field">
+        <label for="meal-date">조회 날짜</label>
+        <div class="date-controls">
+          <button type="button" class="arrow" id="previous-day" aria-label="전날">‹</button>
+          <input type="date" id="meal-date" min="0001-01-01" max="9999-12-31" required>
+          <button type="button" class="arrow" id="next-day" aria-label="다음 날">›</button>
+        </div>
+      </div>
+      <div class="date-actions">
+        <button type="button" class="today" id="today">오늘</button>
+        <button type="submit" class="submit">급식 조회 <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <section class="results" aria-labelledby="result-title">
+      <div class="results-heading">
+        <h2 id="result-title">급식 식단</h2>
+        <time id="result-date"></time>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="meal-grid" id="meals" aria-busy="false"></div>
+      <details class="allergy-guide" id="allergy-guide" hidden>
+        <summary>알레르기 표시 안내</summary>
+        <p>식단의 숫자는 아래 알레르기 유발 식재료를 뜻합니다.</p>
+        <ol id="allergens"></ol>
+      </details>
+      <noscript><p>급식을 조회하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
+
